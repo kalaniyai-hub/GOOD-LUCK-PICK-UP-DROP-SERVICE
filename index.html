@@ -50,6 +50,7 @@
     .hub-pill {
       background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
       padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; white-space: nowrap;
+      cursor: pointer; user-select: none;
     }
 
     .container { max-width: 960px; margin: 8px auto; padding: 0 8px; }
@@ -71,9 +72,10 @@
       background: #dbe4ee; padding: 3px; border-radius: 10px;
     }
     .tabs.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .tabs.cols-4 { grid-template-columns: repeat(4, 1fr); }
     .tab-btn {
       background: transparent; border: none; color: var(--slate);
-      padding: 7px 4px; border-radius: 8px; font-weight: 800; font-size: 0.76rem;
+      padding: 7px 2px; border-radius: 8px; font-weight: 800; font-size: 0.74rem;
       cursor: pointer; text-align: center;
     }
     .tab-btn.active { background: #ffffff; color: var(--primary); box-shadow: 0 1px 4px rgba(15,23,42,0.12); }
@@ -204,7 +206,7 @@
     <div class="header-meta">
       <span class="datetime-pill" id="headerDateTime">📅 --/--/---- • -- • --:-- --</span>
       <div style="display:flex; align-items:center; gap:5px;">
-        <span class="hub-pill" id="hubBadge">📍 મહુવા</span>
+        <span class="hub-pill" id="hubBadge" onclick="handleSecretAdminTap()">📍 મહુવા</span>
         <span id="dbIndicator" style="font-size:0.66rem; opacity:0.9;">⏳ કનેક્ટ...</span>
       </div>
     </div>
@@ -219,7 +221,7 @@
     <button type="button" class="btn btn-amber btn-sm" onclick="dismissNewOrderAlert()">ઓકે</button>
   </div>
 
-  <!-- Customer gets ONLY Order & Track by default; Rider/Master unlock via ?role=rider or ?role=master -->
+  <!-- Customer sees ONLY Order & Track; tapping "📍 મહુવા" 3 times unlocks Rider & Master -->
   <div class="tabs" id="mainTabs">
     <button class="tab-btn active" id="tab-order" onclick="switchView('order', this)">🛒 ઓર્ડર</button>
     <button class="tab-btn" id="tab-track" onclick="switchView('track', this)">📍 ટ્રેક</button>
@@ -561,19 +563,26 @@
   let toastTimer = null;
   let knownOrderIds = new Set();
   let initialSnapshotLoaded = false;
+  let secretTapCount = 0;
+  let secretTapTimer = null;
+  let staffUnlocked = false;
 
-  // Hide Master & Rider tabs by default on public customer link; show only if ?role=master or ?role=rider
-  const roleParam = new URLSearchParams(window.location.search).get("role");
-  const tabsEl = document.getElementById("mainTabs");
-  if (roleParam === "master") {
-    document.getElementById("tab-admin").classList.remove("hidden");
-    tabsEl.classList.add("cols-3");
-    switchView("admin", document.getElementById("tab-admin"));
-  } else if (roleParam === "rider") {
-    document.getElementById("tab-rider").classList.remove("hidden");
-    tabsEl.classList.add("cols-3");
-    switchView("rider", document.getElementById("tab-rider"));
-  }
+  // Tap "📍 મહુવા" 3 times quickly to reveal Rider & Master tabs
+  window.handleSecretAdminTap = () => {
+    secretTapCount += 1;
+    clearTimeout(secretTapTimer);
+    secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1400);
+    if (secretTapCount >= 3) {
+      secretTapCount = 0;
+      staffUnlocked = true;
+      document.getElementById("tab-rider").classList.remove("hidden");
+      document.getElementById("tab-admin").classList.remove("hidden");
+      document.getElementById("mainTabs").classList.remove("cols-3");
+      document.getElementById("mainTabs").classList.add("cols-4");
+      switchView("admin", document.getElementById("tab-admin"));
+      showToast("🔐 માસ્ટર અને રાઈડર ટેબ ખુલી ગયા!");
+    }
+  };
 
   function playAlertTone() {
     try {
@@ -593,7 +602,7 @@
   }
 
   function notifyNewOrderInApp(ord) {
-    if (roleParam !== "master") return;
+    if (!staffUnlocked) return;
     const banner = document.getElementById("newOrderBanner");
     document.getElementById("newOrderBannerText").textContent =
       `🔔 નવો ઓર્ડર: ${ord.orderCode} (${ord.custName}) • ₹${ord.charge}`;
