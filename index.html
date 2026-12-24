@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GOOD LUCK PICK-UP AND DROP POINT — ગુડલક પીકઅપ એન્ડ ડ્રોપ પોઈન્ટ</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --accent: #0d9488;
+      --accent-soft: #f0fdfa;
+      --navy: #0f172a;
+      --slate: #334155;
+      --blue: #2563eb;
+      --green: #059669;
+      --amber: #b45309;
+      --purple: #6d28d9;
+      --danger: #dc2626;
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; font-family: "Inter", system-ui, -apple-system, "Noto Sans Gujarati", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 56px; font-size: 13px; }
+
+    /* Compact Professional Header */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0d9488 100%);
+      color: #fff;
+      padding: 9px 11px 8px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.2);
+    }
+    .header-inner { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 4px; }
+    .brand-h1 {
+      margin: 0;
+      font-size: clamp(0.84rem, 3.5vw, 1.32rem);
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #ffffff;
+    }
+    .brand-gu { font-size: 0.78rem; font-weight: 700; color: #99f6e4; line-height: 1.2; }
+    .header-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 4px; padding-top: 4px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+    .datetime-pill {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 0.68rem; font-weight: 800; color: #f8fafc; white-space: nowrap;
+    }
+    .hub-pill {
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+      padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; white-space: nowrap;
+    }
+
+    .container { max-width: 960px; margin: 8px auto; padding: 0 8px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 10px;
+      font-size: 0.8rem; font-weight: 700; z-index: 999; max-width: 92vw; text-align: center;
+    }
+
+    /* Compact Tabs */
+    .tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 8px;
+      background: #dbe4ee; padding: 3px; border-radius: 10px;
+    }
+    .tab-btn {
+      background: transparent; border: none; color: var(--slate);
+      padding: 7px 2px; border-radius: 8px; font-weight: 800; font-size: 0.74rem;
+      cursor: pointer; text-align: center;
+    }
+    .tab-btn.active { background: #ffffff; color: var(--primary); box-shadow: 0 1px 4px rgba(15,23,42,0.12); }
+
+    /* Compact Card */
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; margin-bottom: 8px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .sec-title {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0;
+      font-size: 0.92rem; font-weight: 800; color: var(--navy);
+    }
+
+    /* Keep 2-col grid even on smaller screens where possible */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    @media (max-width: 460px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Compact Fields & Inputs */
+    .field { margin-bottom: 7px; }
+    label {
+      display: block; font-size: 0.72rem; font-weight: 700;
+      margin-bottom: 2px; color: var(--slate); line-height: 1.25;
+    }
+    input, select, textarea {
+      width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 0.82rem; background: #f8fafc; color: var(--text);
+      min-height: 33px;
+    }
+    input:focus, select:focus {
+      outline: none; border-color: var(--primary); background: #ffffff;
+    }
+
+    .mic-row { display: flex; gap: 4px; align-items: stretch; }
+    .mic-btn {
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--navy);
+      border-radius: 8px; padding: 0 7px; font-weight: 700; cursor: pointer;
+      white-space: nowrap; font-size: 0.74rem;
+    }
+
+    /* Extra Charge Box */
+    .custom-charge-box {
+      background: var(--accent-soft); border: 1px solid #5eead4; border-radius: 9px;
+      padding: 8px; margin-bottom: 7px;
+    }
+
+    /* Compact Fare Banner */
+    .fare-banner {
+      background: linear-gradient(135deg, #f8fafc, #eff6ff);
+      border: 1px solid #bfdbfe; border-radius: 10px; padding: 8px 11px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 8px 0;
+    }
+    .fare-amt { font-size: 1.22rem; font-weight: 900; color: var(--primary); }
+
+    /* Compact QR Box */
+    .qr-card {
+      background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px;
+      padding: 8px; text-align: center; margin: 7px 0; font-size: 0.78rem;
+    }
+    .qr-card img {
+      max-width: 150px; max-height: 150px; border-radius: 8px;
+      border: 1.5px solid var(--navy); margin: 5px auto; display: block; object-fit: contain;
+    }
+
+    /* Compact Buttons */
+    .btn {
+      width: 100%; padding: 9px 10px; border: none; border-radius: 9px;
+      font-size: 0.84rem; font-weight: 800; color: #fff; cursor: pointer;
+    }
+    .btn-primary { background: linear-gradient(135deg, #1e3a8a, #0f172a); }
+    .btn-teal { background: var(--accent); }
+    .btn-blue { background: var(--blue); }
+    .btn-green { background: var(--green); }
+    .btn-navy { background: var(--navy); }
+    .btn-amber { background: var(--amber); }
+    .btn-purple { background: var(--purple); }
+    .btn-red { background: var(--danger); }
+    .btn-sm { width: auto; padding: 5px 8px; font-size: 0.72rem; border-radius: 7px; }
+
+    /* Stats */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    @media (max-width: 520px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px;
+      padding: 7px 6px; text-align: center;
+    }
+    .stat-val { font-size: 1.05rem; font-weight: 900; color: var(--primary); }
+    .stat-lbl { font-size: 0.68rem; color: var(--muted); font-weight: 700; }
+
+    /* List Cards */
+    .box-item {
+      border: 1px solid #e2e8f0; border-left: 3px solid var(--primary);
+      border-radius: 10px; padding: 9px; margin-bottom: 7px; background: #fff; font-size: 0.8rem;
+    }
+    .row-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .badge { padding: 2px 7px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; }
+    .st-Pending { background: #fef3c7; color: #92400e; }
+    .st-Approved { background: #e0e7ff; color: #3730a3; }
+    .st-Accepted { background: #dbeafe; color: #1e40af; }
+    .st-Picked { background: #ede9fe; color: #5b21b6; }
+    .st-Delivered { background: #d1fae5; color: #065f46; }
+    .st-Cancelled { background: #fee2e2; color: #991b1b; }
+    .st-Verified { background: #d1fae5; color: #065f46; }
+    .st-Blocked { background: #fee2e2; color: #991b1b; }
+
+    .proof-thumb { width: 52px; height: 52px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; cursor: pointer; }
+    .act-flex { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; align-items: center; }
+    .chip-a {
+      text-decoration: none; padding: 4px 8px; border-radius: 7px;
+      font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; gap: 3px;
+    }
+    .a-call { background: #e0f2fe; color: #0369a1; }
+    .a-wa { background: #dcfce7; color: #15803d; }
+    .a-map { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+
+    .hidden { display: none !important; }
+    .muted { font-size: 0.72rem; color: var(--muted); line-height: 1.25; }
+    .info-strip {
+      background: #eff6ff; border-left: 3px solid var(--primary);
+      padding: 7px 9px; border-radius: 8px; font-size: 0.75rem; margin-bottom: 8px; color: var(--slate);
+    }
+
+    @media print {
+      .header, .tabs, .no-print, .toast { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card { border: none; box-shadow: none; padding: 0; }
+      .box-item { border: 1px solid #999; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <h1 class="brand-h1">GOOD LUCK PICK-UP AND DROP POINT</h1>
+    <div class="brand-gu">ગુડલક પીકઅપ એન્ડ ડ્રોપ પોઈન્ટ</div>
+    <div class="header-meta">
+      <span class="datetime-pill" id="headerDateTime">📅 --/--/---- • -- • --:-- --</span>
+      <div style="display:flex; align-items:center; gap:5px;">
+        <span class="hub-pill" id="hubBadge">📍 મહુવા</span>
+        <span id="dbIndicator" style="font-size:0.66rem; opacity:0.9;">⏳ કનેક્ટ...</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="toastBox" class="toast hidden"></div>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchView('order', this)">🛒 ઓર્ડર</button>
+    <button class="tab-btn" onclick="switchView('track', this)">📍 ટ્રેક</button>
+    <button class="tab-btn" onclick="switchView('rider', this)">🛵 રાઈડર</button>
+    <button class="tab-btn" onclick="switchView('admin', this)">🔐 માસ્ટર</button>
+  </div>
+
+  <!-- 1. CUSTOMER ORDER SCREEN -->
+  <section id="view-order" class="card">
+    <div class="sec-title"><span>નવો ડિલિવરી ઓર્ડર</span></div>
+
+    <form id="orderForm" onsubmit="createOrder(event)">
+      <div class="grid-2">
+        <div class="field">
+          <label>મોબાઈલ નંબર * (Auto-Fill)</label>
+          <div class="mic-row">
+            <input type="tel" id="cPhone" inputmode="numeric" required pattern="[0-9]{10}" maxlength="10"
+              placeholder="10 આંકડા" oninput="autoFillCustomer(this.value)" />
+            <button type="button" class="mic-btn" onclick="speakFill('cPhone', true)">🎤</button>
+          </div>
+          <div id="autoFillStatus" class="muted" style="color:var(--green); font-weight:700;"></div>
+        </div>
+
+        <div class="field">
+          <label>તમારું નામ *</label>
+          <div class="mic-row">
+            <input type="text" id="cName" required placeholder="પૂરું નામ" />
+            <button type="button" class="mic-btn" onclick="speakFill('cName')">🎤</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>શું લાવવું કે પહોંચાડવું છે? (લખો અથવા બોલો) *</label>
+        <div class="mic-row">
+          <input type="text" id="cNeed" required placeholder="દા.ત. દુકાનથી વસ્તુ લઈને અહીં આપો" />
+          <button type="button" class="mic-btn" onclick="speakFill('cNeed')">🎤 બોલો</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>ક્યાંથી લેવું? (Pickup) *</label>
+          <div class="mic-row">
+            <input type="text" id="cPickup" required placeholder="લેવાની જગ્યા" />
+            <button type="button" class="mic-btn" onclick="speakFill('cPickup')">🎤</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>ક્યાં પહોંચાડવું? (Drop) *</label>
+          <div class="mic-row">
+            <input type="text" id="cDrop" required placeholder="આપવાની જગ્યા" />
+            <button type="button" class="mic-btn" onclick="speakFill('cDrop')">🎤</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Location Links -->
+      <div class="grid-2">
+        <div class="field">
+          <label>Pickup લોકેશન લિંક (વૈકલ્પિક)</label>
+          <div class="mic-row">
+            <input type="text" id="cPickupLink" placeholder="ન નાખો તોય ચાલશે" />
+            <button type="button" class="mic-btn" onclick="grabCurrentGps('cPickupLink')">📍</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Drop લોકેશન લિંક (વૈકલ્પિક)</label>
+          <div class="mic-row">
+            <input type="text" id="cDropLink" placeholder="ન નાખો તોય ચાલશે" />
+            <button type="button" class="mic-btn" onclick="grabCurrentGps('cDropLink')">📍</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fixed ₹25 local + Extra Charge for farther/highway -->
+      <div class="grid-2">
+        <div class="field">
+          <label>ડિલિવરી ચાર્જ</label>
+          <select id="cChargeMode" onchange="handleChargeModeChange()">
+            <option value="25" data-comm="5" selected>₹25 — ફિક્સ (નજીકના માટે)</option>
+            <option value="EXTRA" data-comm="10">🛣️ આગળ / હાઈવે (અલગ ચાર્જ)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>પેમેન્ટ મોડ</label>
+          <input type="text" value="💳 Online (Google Pay QR)" readonly style="background:#f1f5f9; font-weight:700;" />
+        </div>
+      </div>
+
+      <div id="customChargeBox" class="custom-charge-box hidden">
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="field" style="margin-bottom:4px;">
+            <label>અલગ / હાઈવે ચાર્જ (₹)</label>
+            <input type="number" id="cCustomAmt" min="25" step="1" value="40" oninput="refreshFareView()" />
+          </div>
+          <div class="field" style="margin-bottom:4px;">
+            <label>હાઈવે / અંતર નોંધ</label>
+            <input type="text" id="cChargeNote" placeholder="દા.ત. હાઈવે આગળ — અલગ ચાર્જ" oninput="refreshFareView()" />
+          </div>
+        </div>
+        <div id="chargeNoticePreview" class="muted" style="color:var(--primary); font-weight:700;"></div>
+      </div>
+
+      <!-- Compact QR Box -->
+      <div class="qr-card">
+        <strong>📱 Google Pay / UPI QR ઓનલાઈન પેમેન્ટ</strong>
+        <div class="muted" id="payUpiInfo">UPI ID: માસ્ટર પેનલમાંથી સેટ કરેલ</div>
+        <img id="payQrImg" src="" alt="Google Pay QR" class="hidden" />
+        <div id="payQrEmpty" class="muted">QR ફોટો માસ્ટર પેનલમાંથી અપલોડ કરેલ નથી.</div>
+      </div>
+
+      <div class="fare-banner">
+        <div>
+          <strong style="color:var(--navy);">ડિલિવરી ચાર્જ</strong>
+          <div class="muted" id="fareSubLabel">નજીકના માટે ફિક્સ ₹25 • આગળના માટે અલગ ચાર્જ</div>
+        </div>
+        <div class="fare-amt" id="custFareText">₹25</div>
+      </div>
+
+      <button type="submit" id="btnOrderSubmit" class="btn btn-primary">✅ ઓર્ડર મોકલો</button>
+    </form>
+  </section>
+
+  <!-- 2. CUSTOMER TRACK SCREEN -->
+  <section id="view-track" class="card hidden">
+    <div class="sec-title"><span>📍 ઓર્ડર સ્ટેટસ અને લાઈવ લોકેશન</span></div>
+    <div class="field">
+      <label>10 આંકડાનો મોબાઈલ નંબર</label>
+      <div class="mic-row">
+        <input type="tel" id="tPhoneInput" inputmode="numeric" maxlength="10" placeholder="મોબાઈલ નંબર" />
+        <button type="button" class="mic-btn" onclick="speakFill('tPhoneInput', true)">🎤</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="renderTrackOrders()">શોધો</button>
+      </div>
+    </div>
+    <div id="trackOrdersList"></div>
+  </section>
+
+  <!-- 3. RIDER PARTNER SCREEN -->
+  <section id="view-rider" class="card hidden">
+    <div class="sec-title"><span>🛵 રાઈડર / રિક્ષા પાર્ટનર</span></div>
+    <div class="info-strip">
+      નવો રાઈડર ફક્ત <strong>માસ્ટર એડમિન</strong> જ એડ કરી શકે. <strong>માસ્ટર એપ્રોવલ</strong> પછી જ ઓર્ડર એક્સેપ્ટ થશે.
+    </div>
+    <div class="field">
+      <label>રજીસ્ટર્ડ રાઈડર મોબાઈલ નંબર</label>
+      <div class="mic-row">
+        <input type="tel" id="rLoginPhone" inputmode="numeric" maxlength="10" placeholder="મોબાઈલ નંબર" />
+        <button type="button" class="mic-btn" onclick="speakFill('rLoginPhone', true)">🎤</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="loginRiderPanel()">લોગીન</button>
+      </div>
+    </div>
+    <div id="riderActivePanel" class="hidden"></div>
+  </section>
+
+  <!-- 4. MASTER ADMIN SCREEN -->
+  <section id="view-admin" class="card hidden">
+    <div id="masterLockBox">
+      <div class="sec-title"><span>🔐 માસ્ટર કી લોગીન</span></div>
+      <div class="field">
+        <label>માસ્ટર PIN (ડિફોલ્ટ: 7878)</label>
+        <input type="password" id="masterPinInput" placeholder="PIN દાખલ કરો" />
+      </div>
+      <button type="button" class="btn btn-primary" onclick="unlockMasterPanel()">માસ્ટર પેનલ ખોલો</button>
+    </div>
+
+    <div id="masterMainBox" class="hidden">
+      <div class="sec-title no-print">
+        <span>🎛️ GOOD LUCK માસ્ટર કંટ્રોલ</span>
+        <button type="button" class="btn btn-navy btn-sm" onclick="window.print()">📄 PDF</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val" id="mTotalOrders">0</div><div class="stat-lbl">કુલ ઓર્ડર</div></div>
+        <div class="stat-box"><div class="stat-val" id="mDelivered">0</div><div class="stat-lbl">પૂર્ણ</div></div>
+        <div class="stat-box"><div class="stat-val" id="mActiveRiders">0</div><div class="stat-lbl">રાઈડર</div></div>
+        <div class="stat-box"><div class="stat-val" id="mCommission" style="color:var(--accent);">₹0</div><div class="stat-lbl">કમિશન</div></div>
+      </div>
+
+      <div class="card no-print" style="background:#f8fafc;">
+        <div class="sec-title"><span>⚙️ QR અને શહેર સેટિંગ</span></div>
+        <div class="grid-2">
+          <div class="field">
+            <label>UPI ID</label>
+            <input type="text" id="mUpiInput" placeholder="goodluck@okaxis" />
+          </div>
+          <div class="field">
+            <label>Google Pay QR ફોટો</label>
+            <input type="file" accept="image/*" onchange="handleImageUpload(this, 'qr')" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>મુખ્ય શહેર</label>
+            <input type="text" id="mHubInput" value="મહુવા" />
+          </div>
+          <div class="field">
+            <label>નેટવર્ક શહેરો</label>
+            <input type="text" id="mNetworkInput" placeholder="મહુવા, પાલીતાણા, તળાજા, રાજુલા" />
+          </div>
+        </div>
+        <img id="mQrPreview" class="proof-thumb hidden" style="width:80px; height:80px; margin-bottom:6px;" alt="QR" />
+        <button type="button" class="btn btn-primary" onclick="saveMasterConfig()">💾 સેટિંગ સેવ કરો</button>
+      </div>
+
+      <div class="card no-print" style="background:#f8fafc;">
+        <div class="sec-title"><span>➕ નવો રાઈડર એડ કરો</span></div>
+        <form id="masterAddRiderForm" onsubmit="masterAddRider(event)">
+          <div class="grid-3">
+            <div class="field">
+              <label>નામ *</label>
+              <input type="text" id="mrName" required placeholder="પૂરું નામ" />
+            </div>
+            <div class="field">
+              <label>મોબાઈલ *</label>
+              <input type="tel" id="mrPhone" inputmode="numeric" required pattern="[0-9]{10}" maxlength="10" placeholder="10 આંકડા" />
+            </div>
+            <div class="field">
+              <label>શહેર *</label>
+              <input type="text" id="mrCity" required value="મહુવા" />
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label>વાહન *</label>
+              <select id="mrVehicle">
+                <option value="🏍️ બાઈક">🏍️ બાઈક</option>
+                <option value="🛵 એક્ટિવા">🛵 એક્ટિવા</option>
+                <option value="🛺 રિક્ષા">🛺 રિક્ષા</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>RC નંબર *</label>
+              <input type="text" id="mrRcNo" required placeholder="GJ04 XX 1234" />
+            </div>
+            <div class="field">
+              <label>લાયસન્સ નંબર *</label>
+              <input type="text" id="mrLicenseNo" required placeholder="લાયસન્સ" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>ID પ્રૂફ નંબર (12 આંકડા) *</label>
+              <input type="text" id="mrAadhaarNo" inputmode="numeric" required pattern="[0-9]{12}" maxlength="12" placeholder="12 આંકડા" />
+            </div>
+            <div class="field">
+              <label>OTP વેરિફિકેશન *</label>
+              <div class="mic-row">
+                <button type="button" class="btn btn-amber btn-sm" onclick="sendRiderOtp()">📲 OTP</button>
+                <input type="text" id="mrOtpInput" inputmode="numeric" maxlength="6" placeholder="6-અંક" />
+                <button type="button" class="btn btn-teal btn-sm" onclick="confirmRiderOtp()">Verify</button>
+              </div>
+              <div id="otpStatusText" class="muted" style="font-weight:700;"></div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label>ID પ્રૂફ ફોટો *</label>
+              <input type="file" accept="image/*" required onchange="handleImageUpload(this, 'aadhaar')" />
+              <img id="pAadhaar" class="proof-thumb hidden" alt="ID Proof" />
+            </div>
+            <div class="field">
+              <label>લાયસન્સ ફોટો *</label>
+              <input type="file" accept="image/*" required onchange="handleImageUpload(this, 'license')" />
+              <img id="pLicense" class="proof-thumb hidden" alt="License" />
+            </div>
+            <div class="field">
+              <label>RC ફોટો *</label>
+              <input type="file" accept="image/*" required onchange="handleImageUpload(this, 'rc')" />
+              <img id="pRc" class="proof-thumb hidden" alt="RC" />
+            </div>
+          </div>
+
+          <button type="submit" id="btnAddRiderSubmit" class="btn btn-teal">✅ રાઈડર એડ કરો</button>
+        </form>
+      </div>
+
+      <div class="card no-print" style="background:#f8fafc;">
+        <div class="sec-title"><span>👥 રાઈડર ટીમ</span></div>
+        <div id="masterRidersList"></div>
+      </div>
+
+      <div class="sec-title"><span>📦 ઓર્ડર હિસ્ટ્રી</span></div>
+      <div class="grid-2 no-print">
+        <div class="field">
+          <label>શોધો</label>
+          <input type="text" id="mSearchInput" placeholder="શહેર, મોબાઈલ, તારીખ" oninput="renderMasterAll()" />
+        </div>
+        <div class="field">
+          <label>સ્ટેટસ</label>
+          <select id="mStatusFilter" onchange="renderMasterAll()">
+            <option value="ALL">બધા</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Accepted">Accepted</option>
+            <option value="Picked">Picked</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+      <div id="masterOrdersList"></div>
+    </div>
+  </section>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, setDoc,
+    onSnapshot, query, orderBy
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  const MASTER_PIN = "7878";
+  const OWNER_WA = "917878515174";
+  const FIXED_BASE_CHARGE = 25;
+  const GUJARATI_DAYS = ["રવિવાર", "સોમવાર", "મંગળવાર", "બુધવાર", "ગુરુવાર", "શુક્રવાર", "શનિવાર"];
+
+  let db = null;
+  let cloudReady = false;
+  let orders = [];
+  let riders = [];
+  let configData = { upiId: "", qrDataUrl: "", hubName: "મહુવા", networkCities: "મહુવા, પાલીતાણા, તળાજા, રાજુલા" };
+  let proofStore = { aadhaar: "", license: "", rc: "", qr: "" };
+  let generatedOtp = "";
+  let isOtpVerified = false;
+  let toastTimer = null;
+
+  function showToast(msg) {
+    const box = document.getElementById("toastBox");
+    box.textContent = msg;
+    box.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => box.classList.add("hidden"), 3000);
+  }
+
+  function nowParts() {
+    const d = new Date();
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const yyyy = d.getFullYear();
+    const dayName = GUJARATI_DAYS[d.getDay()];
+    let h = d.getHours();
+    const min = String(d.getMinutes()).padStart(2, "0");
+    const ampm = h >= 12 ? "PM" : "AM";
+    h = h % 12 || 12;
+    const dateOnly = `${dd}-${mm}-${yyyy}`;
+    const timeOnly = `${String(h).padStart(2, "0")}:${min} ${ampm}`;
+    return { dateOnly, dayName, timeOnly, fullStamp: `${dateOnly} • ${dayName} • ${timeOnly}` };
+  }
+
+  function updateHeaderClock() {
+    const el = document.getElementById("headerDateTime");
+    if (el) el.textContent = `📅 ${nowParts().fullStamp}`;
+  }
+  updateHeaderClock();
+  setInterval(updateHeaderClock, 1000);
+
+  function saveLocalAll() {
+    localStorage.setItem("gld_orders", JSON.stringify(orders));
+    localStorage.setItem("gld_riders", JSON.stringify(riders));
+    localStorage.setItem("gld_config", JSON.stringify(configData));
+  }
+
+  const ind = document.getElementById("dbIndicator");
+  try {
+    if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      cloudReady = true;
+      ind.textContent = "🟢 લાઈવ";
+      bindRealtime();
+    } else {
+      throw new Error("Local mode");
+    }
+  } catch {
+    cloudReady = false;
+    ind.textContent = "🟡 લોકલ મોડ";
+    orders = JSON.parse(localStorage.getItem("gld_orders") || "[]");
+    riders = JSON.parse(localStorage.getItem("gld_riders") || "[]");
+    configData = JSON.parse(localStorage.getItem("gld_config") || '{"upiId":"","qrDataUrl":"","hubName":"મહુવા","networkCities":"મહુવા, પાલીતાણા, તળાજા, રાજુલા"}');
+    syncConfigUI();
+  }
+
+  function bindRealtime() {
+    onSnapshot(query(collection(db, "gld_orders"), orderBy("createdMs", "desc")), (snap) => {
+      orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderMasterAll();
+      renderTrackOrders();
+      if (document.getElementById("rLoginPhone").value) loginRiderPanel();
+    });
+
+    onSnapshot(query(collection(db, "gld_riders"), orderBy("createdMs", "desc")), (snap) => {
+      riders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderMasterAll();
+    });
+
+    onSnapshot(doc(db, "gld_config", "settings"), (snap) => {
+      if (snap.exists()) {
+        configData = snap.data();
+        syncConfigUI();
+      }
+    });
+  }
+
+  function syncConfigUI() {
+    const hub = configData.hubName || "મહુવા";
+    document.getElementById("hubBadge").textContent = `📍 ${hub}`;
+    document.getElementById("mHubInput").value = hub;
+    document.getElementById("mNetworkInput").value = configData.networkCities || "";
+    document.getElementById("mUpiInput").value = configData.upiId || "";
+    document.getElementById("mrCity").value = hub;
+
+    document.getElementById("payUpiInfo").textContent =
+      configData.upiId ? `UPI ID: ${configData.upiId}` : "UPI ID: માસ્ટર પેનલમાંથી સેટ કરેલ";
+
+    const qrImg = document.getElementById("payQrImg");
+    const qrEmpty = document.getElementById("payQrEmpty");
+    const mPreview = document.getElementById("mQrPreview");
+
+    if (configData.qrDataUrl) {
+      qrImg.src = configData.qrDataUrl;
+      qrImg.classList.remove("hidden");
+      qrEmpty.classList.add("hidden");
+      mPreview.src = configData.qrDataUrl;
+      mPreview.classList.remove("hidden");
+    } else {
+      qrImg.classList.add("hidden");
+      qrEmpty.classList.remove("hidden");
+    }
+  }
+
+  window.switchView = (viewName, btn) => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    ["order", "track", "rider", "admin"].forEach(v => {
+      document.getElementById("view-" + v).classList.toggle("hidden", v !== viewName);
+    });
+  };
+
+  window.speakFill = (inputId, digitsOnly = false) => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return showToast("આ બ્રાઉઝરમાં વોઈસ માઈક ઉપલબ્ધ નથી.");
+    const rec = new SR();
+    rec.lang = "gu-IN";
+    rec.onresult = (e) => {
+      let val = e.results[0][0].transcript;
+      if (digitsOnly) val = val.replace(/\D/g, "");
+      const el = document.getElementById(inputId);
+      el.value = val;
+      if (inputId === "cPhone") window.autoFillCustomer(val);
+    };
+    rec.start();
+  };
+
+  window.grabCurrentGps = (targetId) => {
+    if (!navigator.geolocation) return showToast("GPS ઉપલબ્ધ નથી.");
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = pos.coords.latitude.toFixed(6);
+        const lng = pos.coords.longitude.toFixed(6);
+        document.getElementById(targetId).value = `https://maps.google.com/?q=${lat},${lng}`;
+        showToast("લોકેશન ઉમેરાઈ ગયું!");
+      },
+      () => showToast("લોકેશન પરવાનગી આપો.")
+    );
+  };
+
+  window.autoFillCustomer = (ph) => {
+    const clean = (ph || "").replace(/\D/g, "");
+    const statusEl = document.getElementById("autoFillStatus");
+    if (clean.length !== 10) {
+      statusEl.textContent = "";
+      return;
+    }
+    const prev = orders.find(o => o.custPhone === clean);
+    if (prev) {
+      if (!document.getElementById("cName").value) document.getElementById("cName").value = prev.custName || "";
+      if (!document.getElementById("cDrop").value) document.getElementById("cDrop").value = prev.dropAddr || "";
+      statusEl.textContent = `✅ ${prev.custName} (Auto-Fill)`;
+    } else {
+      statusEl.textContent = "";
+    }
+  };
+
+  window.handleChargeModeChange = () => {
+    const mode = document.getElementById("cChargeMode").value;
+    document.getElementById("customChargeBox").classList.toggle("hidden", mode !== "EXTRA");
+    window.refreshFareView();
+  };
+
+  function getSelectedChargeDetails() {
+    const mode = document.getElementById("cChargeMode").value;
+    if (mode === "EXTRA") {
+      const amt = Math.max(FIXED_BASE_CHARGE, Number(document.getElementById("cCustomAmt").value || FIXED_BASE_CHARGE));
+      const note = document.getElementById("cChargeNote").value.trim() || "આગળ / હાઈવે — અલગ ચાર્જ";
+      const comm = amt >= 50 ? 10 : 7;
+      return { charge: amt, comm, isCustom: true, note };
+    }
+    return { charge: FIXED_BASE_CHARGE, comm: 5, isCustom: false, note: "ફિક્સ ₹25" };
+  }
+
+  window.refreshFareView = () => {
+    const info = getSelectedChargeDetails();
+    document.getElementById("custFareText").textContent = `₹${info.charge}`;
+    document.getElementById("fareSubLabel").textContent = info.isCustom
+      ? `🛣️ ${info.note}`
+      : "નજીકના માટે ફિક્સ ₹25 • આગળના માટે અલગ ચાર્જ";
+    const prev = document.getElementById("chargeNoticePreview");
+    if (prev && info.isCustom) {
+      prev.textContent = `${info.note} — ₹${info.charge}`;
+    }
+  };
+
+  window.handleImageUpload = (input, key) => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const maxW = 640;
+        const scale = Math.min(1, maxW / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+        proofStore[key] = dataUrl;
+        const mapEl = { aadhaar: "pAadhaar", license: "pLicense", rc: "pRc", qr: "mQrPreview" };
+        const el = document.getElementById(mapEl[key]);
+        if (el) { el.src = dataUrl; el.classList.remove("hidden"); }
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.createOrder = async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("btnOrderSubmit");
+    btn.disabled = true;
+    btn.textContent = "⏳ સેવ થઈ રહ્યું છે...";
+
+    const chargeInfo = getSelectedChargeDetails();
+    const t = nowParts();
+
+    const ord = {
+      orderCode: "GLD-" + Math.floor(10000 + Math.random() * 90000),
+      createdMs: Date.now(),
+      dateStr: t.dateOnly,
+      dayStr: t.dayName,
+      timeStr: t.fullStamp,
+      city: configData.hubName || "મહુવા",
+      custPhone: document.getElementById("cPhone").value.trim(),
+      custName: document.getElementById("cName").value.trim(),
+      needDesc: document.getElementById("cNeed").value.trim(),
+      pickupAddr: document.getElementById("cPickup").value.trim(),
+      dropAddr: document.getElementById("cDrop").value.trim(),
+      pickupLink: document.getElementById("cPickupLink").value.trim(),
+      dropLink: document.getElementById("cDropLink").value.trim(),
+      charge: chargeInfo.charge,
+      chargeNote: chargeInfo.note,
+      comm: chargeInfo.comm,
+      paymentType: "ONLINE_GPAY",
+      adminApproved: false,
+      assignedRiderPhone: "",
+      assignedRiderName: "",
+      assignedRiderAadhaar: "",
+      liveLocationUrl: "",
+      status: "Pending"
+    };
+
+    try {
+      if (cloudReady) {
+        await addDoc(collection(db, "gld_orders"), ord);
+      } else {
+        ord.id = "ord_" + Date.now();
+        orders.unshift(ord);
+        saveLocalAll();
+      }
+
+      localStorage.setItem("gld_last_phone", ord.custPhone);
+      document.getElementById("tPhoneInput").value = ord.custPhone;
+
+      const waMsg =
+        `🚀 *GOOD LUCK PICK-UP AND DROP POINT*\n` +
+        `*(ગુડલક પીકઅપ એન્ડ ડ્રોપ પોઈન્ટ)*\n` +
+        `🆔 ઓર્ડર: *${ord.orderCode}*\n` +
+        `🕒 ${ord.timeStr}\n` +
+        `👤 ${ord.custName} (${ord.custPhone})\n` +
+        `📦 જરૂરિયાત: ${ord.needDesc}\n` +
+        `📍 લેવાનું: ${ord.pickupAddr}${ord.pickupLink ? " (" + ord.pickupLink + ")" : ""}\n` +
+        `🏠 આપવાનું: ${ord.dropAddr}${ord.dropLink ? " (" + ord.dropLink + ")" : ""}\n` +
+        `💰 ચાર્જ: ₹${ord.charge} (${ord.chargeNote}) (Online)`;
+
+      showToast(`ઓર્ડર (${ord.orderCode}) નોંધાઈ ગયો!`);
+      document.getElementById("orderForm").reset();
+      document.getElementById("customChargeBox").classList.add("hidden");
+      document.getElementById("autoFillStatus").textContent = "";
+      window.refreshFareView();
+      window.open(`https://wa.me/${OWNER_WA}?text=${encodeURIComponent(waMsg)}`, "_blank");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "✅ ઓર્ડર મોકલો";
+    }
+  };
+
+  window.renderTrackOrders = () => {
+    const ph = (document.getElementById("tPhoneInput").value || localStorage.getItem("gld_last_phone") || "").trim();
+    const box = document.getElementById("trackOrdersList");
+    if (!ph) return;
+    const mine = orders.filter(o => o.custPhone === ph);
+    box.innerHTML = mine.length ? mine.map(o => `
+      <div class="box-item">
+        <div class="row-top">
+          <strong>${o.orderCode} • ${o.city}</strong>
+          <span class="badge st-${o.status}">${o.status}</span>
+        </div>
+        <div class="muted">${o.timeStr}</div>
+        <p style="margin:4px 0;"><strong>વિગત:</strong> ${o.needDesc}</p>
+        <p style="margin:2px 0;">📍 <b>Pickup:</b> ${o.pickupAddr} → 🏠 <b>Drop:</b> ${o.dropAddr}</p>
+        <p style="margin:2px 0;">💰 ચાર્જ: <b>₹${o.charge}</b> (${o.chargeNote || "ફિક્સ"}) | રાઈડર: <b>${o.assignedRiderName || "બાકી"}</b></p>
+        <div class="act-flex">
+          ${o.liveLocationUrl ? `<a class="chip-a a-map" target="_blank" href="${o.liveLocationUrl}">📡 લાઈવ લોકેશન</a>` : ""}
+          ${o.assignedRiderPhone ? `<a class="chip-a a-call" href="tel:${o.assignedRiderPhone}">📞 કોલ</a>` : ""}
+        </div>
+      </div>
+    `).join("") : `<p class="muted">કોઈ ઓર્ડર મળ્યો નથી.</p>`;
+  };
+
+  window.loginRiderPanel = () => {
+    const ph = document.getElementById("rLoginPhone").value.trim();
+    const panel = document.getElementById("riderActivePanel");
+    const rider = riders.find(r => r.phone === ph);
+    if (!rider) {
+      panel.classList.add("hidden");
+      return showToast("આ નંબર નોંધાયેલ નથી.");
+    }
+    if (rider.blocked) {
+      panel.classList.remove("hidden");
+      panel.innerHTML = `<div class="box-item" style="background:#fef2f2;"><strong>🔴 એકાઉન્ટ લોક કરેલ છે.</strong></div>`;
+      return;
+    }
+
+    const myOrders = orders.filter(o => o.assignedRiderPhone === ph);
+    const todayStr = nowParts().dateOnly;
+    const todayDone = myOrders.filter(o => o.status === "Delivered" && o.dateStr === todayStr).length;
+
+    panel.classList.remove("hidden");
+    panel.innerHTML = `
+      <div class="box-item" style="background:#eff6ff;">
+        <strong>🛵 ${rider.name} (${rider.vehicleType}) — ${rider.city}</strong><br/>
+        <span class="muted">RC: <b>${rider.rcNo}</b> | આજની ડિલિવરી: <b>${todayDone}</b></span>
+      </div>
+      ${myOrders.map(o => `
+        <div class="box-item">
+          <div class="row-top">
+            <strong>${o.orderCode} — ${o.custName}</strong>
+            <span class="badge st-${o.status}">${o.status}</span>
+          </div>
+          <div class="muted">${o.timeStr} | મંજૂરી: <b>${o.adminApproved ? "✅ મંજૂર" : "⏳ બાકી"}</b></div>
+          <p style="margin:4px 0;"><strong>વિગત:</strong> ${o.needDesc}</p>
+          <p style="margin:2px 0;">📍 <b>લેવાનું:</b> ${o.pickupAddr} → 🏠 <b>આપવાનું:</b> ${o.dropAddr}</p>
+          <p style="margin:2px 0;">💰 ચાર્જ: <b>₹${o.charge}</b> (${o.chargeNote || "ફિક્સ"})</p>
+          <div class="act-flex">
+            ${o.pickupLink ? `<a class="chip-a a-map" target="_blank" href="${o.pickupLink}">📍 Pickup</a>` : ""}
+            ${o.dropLink ? `<a class="chip-a a-map" target="_blank" href="${o.dropLink}">🏠 Drop</a>` : ""}
+            <a class="chip-a a-call" href="tel:${o.custPhone}">📞 કોલ</a>
+          </div>
+          <div class="act-flex">
+            ${o.adminApproved && o.status === "Approved" ? `<button class="btn btn-primary btn-sm" onclick="riderAcceptOrder('${o.id}')">👍 એક્સેપ્ટ</button>` : ""}
+            ${o.status === "Accepted" || o.status === "Approved" ? `<button class="btn btn-amber btn-sm" onclick="shareRiderLiveLocation('${o.id}')">📡 લોકેશન</button>` : ""}
+            ${o.status === "Accepted" ? `<button class="btn btn-purple btn-sm" onclick="riderSetStatus('${o.id}', 'Picked')">📦 લીધી</button>` : ""}
+            ${o.status === "Picked" || o.status === "Accepted" ? `<button class="btn btn-teal btn-sm" onclick="riderSetStatus('${o.id}', 'Delivered')">✅ પૂર્ણ</button>` : ""}
+          </div>
+          ${o.liveLocationUrl ? `<div class="muted" style="margin-top:4px;"><a href="${o.liveLocationUrl}" target="_blank">${o.liveLocationUrl}</a></div>` : ""}
+        </div>
+      `).join("") || `<p class="muted">કોઈ ઓર્ડર નથી.</p>`}
+    `;
+  };
+
+  window.riderAcceptOrder = async (orderId) => {
+    const ord = orders.find(o => o.id === orderId);
+    if (!ord || !ord.adminApproved) return showToast("માસ્ટર મંજૂરી પછી જ એક્સેપ્ટ થશે.");
+    await updateOrderRecord(orderId, { status: "Accepted" });
+    loginRiderPanel();
+  };
+
+  window.shareRiderLiveLocation = (orderId) => {
+    if (!navigator.geolocation) return showToast("GPS ઉપલબ્ધ નથી.");
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const url = `https://maps.google.com/?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
+        await updateOrderRecord(orderId, { liveLocationUrl: url });
+        showToast("લાઈવ લોકેશન અપડેટ!");
+        loginRiderPanel();
+      },
+      () => showToast("GPS ચાલુ રાખો.")
+    );
+  };
+
+  window.riderSetStatus = async (orderId, st) => {
+    await updateOrderRecord(orderId, { status: st });
+    loginRiderPanel();
+  };
+
+  window.unlockMasterPanel = () => {
+    if (document.getElementById("masterPinInput").value.trim() === MASTER_PIN) {
+      document.getElementById("masterLockBox").classList.add("hidden");
+      document.getElementById("masterMainBox").classList.remove("hidden");
+      renderMasterAll();
+    } else {
+      showToast("ખોટો PIN!");
+    }
+  };
+
+  window.saveMasterConfig = async () => {
+    configData = {
+      upiId: document.getElementById("mUpiInput").value.trim(),
+      qrDataUrl: proofStore.qr || configData.qrDataUrl || "",
+      hubName: document.getElementById("mHubInput").value.trim() || "મહુવા",
+      networkCities: document.getElementById("mNetworkInput").value.trim()
+    };
+    if (cloudReady) {
+      await setDoc(doc(db, "gld_config", "settings"), configData);
+    } else {
+      saveLocalAll();
+    }
+    syncConfigUI();
+    showToast("સેટિંગ સેવ થઈ ગયા!");
+  };
+
+  window.sendRiderOtp = () => {
+    const ph = document.getElementById("mrPhone").value.trim();
+    if (!/^[0-9]{10}$/.test(ph)) return showToast("10 આંકડાનો નંબર લખો.");
+    generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+    isOtpVerified = false;
+    document.getElementById("otpStatusText").textContent = `OTP: ${generatedOtp}`;
+  };
+
+  window.confirmRiderOtp = () => {
+    const entered = document.getElementById("mrOtpInput").value.trim();
+    if (generatedOtp && entered === generatedOtp) {
+      isOtpVerified = true;
+      document.getElementById("otpStatusText").innerHTML = `<span style="color:var(--green);">✅ OTP Verified</span>`;
+    } else {
+      isOtpVerified = false;
+      showToast("OTP ખોટો છે.");
+    }
+  };
+
+  window.masterAddRider = async (e) => {
+    e.preventDefault();
+    if (!isOtpVerified) return showToast("પહેલા OTP Verify કરો!");
+    if (!proofStore.aadhaar || !proofStore.license || !proofStore.rc) {
+      return showToast("ત્રણેય ફોટો પ્રૂફ ફરજિયાત છે!");
+    }
+    const btn = document.getElementById("btnAddRiderSubmit");
+    btn.disabled = true;
+    btn.textContent = "⏳ સેવ...";
+    const riderObj = {
+      createdMs: Date.now(),
+      joinedAt: nowParts().fullStamp,
+      name: document.getElementById("mrName").value.trim(),
+      phone: document.getElementById("mrPhone").value.trim(),
+      city: document.getElementById("mrCity").value.trim() || "મહુવા",
+      vehicleType: document.getElementById("mrVehicle").value,
+      rcNo: document.getElementById("mrRcNo").value.trim(),
+      licenseNo: document.getElementById("mrLicenseNo").value.trim(),
+      aadhaarNo: document.getElementById("mrAadhaarNo").value.trim(),
+      otpVerified: true,
+      aadhaarImg: proofStore.aadhaar,
+      licenseImg: proofStore.license,
+      rcImg: proofStore.rc,
+      blocked: false
+    };
+    try {
+      if (cloudReady) {
+        await addDoc(collection(db, "gld_riders"), riderObj);
+      } else {
+        riderObj.id = "rid_" + Date.now();
+        riders.unshift(riderObj);
+        saveLocalAll();
+      }
+      showToast("રાઈડર એડ થઈ ગયો!");
+      document.getElementById("masterAddRiderForm").reset();
+      proofStore = { aadhaar: "", license: "", rc: "", qr: proofStore.qr };
+      ["pAadhaar", "pLicense", "pRc"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      generatedOtp = "";
+      isOtpVerified = false;
+      document.getElementById("otpStatusText").textContent = "";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "✅ રાઈડર એડ કરો";
+    }
+  };
+
+  window.toggleBlockRider = async (riderId, currentBlocked) => {
+    if (cloudReady) {
+      await updateDoc(doc(db, "gld_riders", riderId), { blocked: !currentBlocked });
+    } else {
+      const r = riders.find(x => x.id === riderId);
+      if (r) r.blocked = !currentBlocked;
+      saveLocalAll();
+      renderMasterAll();
+    }
+  };
+
+  window.deleteRiderPermanently = async (riderId, riderName) => {
+    if (!confirm(`'${riderName}' ને ડિલીટ કરવું છે?`)) return;
+    if (cloudReady) {
+      await deleteDoc(doc(db, "gld_riders", riderId));
+    } else {
+      riders = riders.filter(x => x.id !== riderId);
+      saveLocalAll();
+      renderMasterAll();
+    }
+  };
+
+  async function updateOrderRecord(orderId, patch) {
+    if (cloudReady) {
+      await updateDoc(doc(db, "gld_orders", orderId), patch);
+    } else {
+      const o = orders.find(x => x.id === orderId);
+      if (o) Object.assign(o, patch);
+      saveLocalAll();
+      renderMasterAll();
+    }
+  }
+
+  window.masterAssignAndApprove = async (orderId, riderPhone) => {
+    const r = riders.find(x => x.phone === riderPhone && !x.blocked);
+    if (!r) {
+      await updateOrderRecord(orderId, {
+        assignedRiderPhone: "", assignedRiderName: "", assignedRiderAadhaar: "",
+        adminApproved: false, status: "Pending"
+      });
+      return;
+    }
+    await updateOrderRecord(orderId, {
+      assignedRiderPhone: r.phone, assignedRiderName: r.name, assignedRiderAadhaar: r.aadhaarNo,
+      adminApproved: true, status: "Approved"
+    });
+  };
+
+  window.toggleSpotEditor = (orderId) => {
+    const el = document.getElementById("spot-box-" + orderId);
+    if (el) el.classList.toggle("hidden");
+  };
+
+  window.saveSpotCharge = async (orderId, notifyCustomer = false) => {
+    const ord = orders.find(o => o.id === orderId);
+    if (!ord) return;
+    const newCharge = Number(document.getElementById("spot-amt-" + orderId).value);
+    const newNote = (document.getElementById("spot-note-" + orderId).value || "").trim() || `અલગ ચાર્જ ₹${newCharge}`;
+    if (isNaN(newCharge) || newCharge < FIXED_BASE_CHARGE) {
+      return showToast(`ચાર્જ ઓછામાં ઓછો ₹${FIXED_BASE_CHARGE} રાખો.`);
+    }
+    const newComm = newCharge >= 50 ? 10 : (newCharge > FIXED_BASE_CHARGE ? 7 : 5);
+    await updateOrderRecord(orderId, { charge: newCharge, chargeNote: newNote, comm: newComm });
+    showToast(`ચાર્જ ₹${newCharge} સેવ!`);
+    if (notifyCustomer) {
+      const noticeMsg =
+        `📢 *GOOD LUCK PICK-UP AND DROP POINT*\n` +
+        `ઓર્ડર *${ord.orderCode}* (${ord.pickupAddr} → ${ord.dropAddr}): *${newNote}* — ચાર્જ *₹${newCharge}* થશે.`;
+      window.open(`https://wa.me/91${ord.custPhone}?text=${encodeURIComponent(noticeMsg)}`, "_blank");
+    }
+  };
+
+  window.renderMasterAll = () => {
+    const liveRiders = riders.filter(r => !r.blocked);
+    const doneOrders = orders.filter(o => o.status === "Delivered");
+    const totalComm = doneOrders.reduce((sum, o) => sum + Number(o.comm || 0), 0);
+
+    document.getElementById("mTotalOrders").textContent = orders.length;
+    document.getElementById("mDelivered").textContent = doneOrders.length;
+    document.getElementById("mActiveRiders").textContent = liveRiders.length;
+    document.getElementById("mCommission").textContent = `₹${totalComm}`;
+
+    const todayStr = nowParts().dateOnly;
+    document.getElementById("masterRidersList").innerHTML = riders.length ? riders.map(r => {
+      const todayCount = orders.filter(o => o.assignedRiderPhone === r.phone && o.status === "Delivered" && o.dateStr === todayStr).length;
+      const totalCount = orders.filter(o => o.assignedRiderPhone === r.phone && o.status === "Delivered").length;
+      return `
+        <div class="box-item">
+          <div class="row-top">
+            <strong>🛵 ${r.name} (${r.phone}) — ${r.city}</strong>
+            <span class="badge ${r.blocked ? "st-Blocked" : "st-Verified"}">${r.blocked ? "Blocked" : "Live"}</span>
+          </div>
+          <div class="muted">${r.vehicleType} | RC: <b>${r.rcNo}</b> | લાયસન્સ: <b>${r.licenseNo}</b> | ID: <b>${r.aadhaarNo}</b></div>
+          <div style="margin-top:4px;">📦 <strong>આજની ડિલિવરી: ${todayCount}</strong> | કુલ: <b>${totalCount}</b></div>
+          <div class="act-flex">
+            ${r.aadhaarImg ? `<img src="${r.aadhaarImg}" class="proof-thumb" onclick="window.open(this.src)" />` : ""}
+            ${r.licenseImg ? `<img src="${r.licenseImg}" class="proof-thumb" onclick="window.open(this.src)" />` : ""}
+            ${r.rcImg ? `<img src="${r.rcImg}" class="proof-thumb" onclick="window.open(this.src)" />` : ""}
+          </div>
+          <div class="act-flex">
+            <button class="btn btn-amber btn-sm" onclick="toggleBlockRider('${r.id}', ${!!r.blocked})">${r.blocked ? "અનલોક" : "લોક"}</button>
+            <button class="btn btn-red btn-sm" onclick="deleteRiderPermanently('${r.id}', '${r.name.replace(/'/g, "")}')">🗑️ ડિલીટ</button>
+          </div>
+        </div>
+      `;
+    }).join("") : `<p class="muted">કોઈ રાઈડર નથી.</p>`;
+
+    const qText = (document.getElementById("mSearchInput")?.value || "").trim().toLowerCase();
+    const stFilter = document.getElementById("mStatusFilter")?.value || "ALL";
+    const filtered = orders.filter(o => {
+      const matchQ = !qText ||
+        (o.city && o.city.toLowerCase().includes(qText)) ||
+        (o.custPhone && o.custPhone.includes(qText)) ||
+        (o.custName && o.custName.toLowerCase().includes(qText)) ||
+        (o.dateStr && o.dateStr.includes(qText)) ||
+        (o.orderCode && o.orderCode.toLowerCase().includes(qText));
+      const matchS = stFilter === "ALL" || o.status === stFilter;
+      return matchQ && matchS;
+    });
+
+    document.getElementById("masterOrdersList").innerHTML = filtered.length ? filtered.map(o => {
+      const opts = `<option value="">-- રાઈડર પસંદ કરો --</option>` +
+        liveRiders.map(r => `<option value="${r.phone}" ${o.assignedRiderPhone === r.phone ? "selected" : ""}>${r.name} (${r.city})</option>`).join("");
+
+      const waDispatch =
+        `🛵 *GOOD LUCK PICK-UP AND DROP POINT (${o.orderCode})*\n` +
+        `📍 લેવાનું: ${o.pickupAddr} ${o.pickupLink ? "(" + o.pickupLink + ")" : ""}\n` +
+        `🏠 આપવાનું: ${o.dropAddr} ${o.dropLink ? "(" + o.dropLink + ")" : ""}\n` +
+        `📦 વિગત: ${o.needDesc}\n` +
+        `👤 ${o.custName} (${o.custPhone})\n` +
+        `💰 ચાર્જ: ₹${o.charge} (${o.chargeNote || "ફિક્સ"})`;
+
+      return `
+        <div class="box-item">
+          <div class="row-top">
+            <strong>${o.orderCode} • ${o.city}</strong>
+            <span class="badge st-${o.status}">${o.status}</span>
+          </div>
+          <div class="muted">${o.timeStr} | <b>${o.custName}</b> (${o.custPhone})</div>
+          <p style="margin:4px 0;"><strong>વિગત:</strong> ${o.needDesc}</p>
+          <p style="margin:2px 0;">📍 <b>Pickup:</b> ${o.pickupAddr} → 🏠 <b>Drop:</b> ${o.dropAddr}</p>
+          <p style="margin:2px 0;">
+            💰 ચાર્જ: <b>₹${o.charge}</b> (${o.chargeNote || "ફિક્સ"}) | <b style="color:var(--accent);">કમિશન: ₹${o.comm}</b> |
+            રાઈડર: <b>${o.assignedRiderName || "બાકી"}</b>
+          </p>
+          ${o.liveLocationUrl ? `<div class="muted"><a target="_blank" href="${o.liveLocationUrl}">${o.liveLocationUrl}</a></div>` : ""}
+
+          <div id="spot-box-${o.id}" class="custom-charge-box hidden" style="margin-top:6px;">
+            <div class="grid-2" style="margin-bottom:4px;">
+              <div>
+                <label>ચાર્જ (₹)</label>
+                <input type="number" id="spot-amt-${o.id}" value="${o.charge}" min="25" />
+              </div>
+              <div>
+                <label>નોંધ</label>
+                <input type="text" id="spot-note-${o.id}" value="${o.chargeNote || ""}" />
+              </div>
+            </div>
+            <div class="act-flex">
+              <button class="btn btn-primary btn-sm" onclick="saveSpotCharge('${o.id}', false)">💾 સેવ</button>
+              <button class="btn btn-teal btn-sm" onclick="saveSpotCharge('${o.id}', true)">📲 સેવ + WhatsApp</button>
+            </div>
+          </div>
+
+          <div class="act-flex no-print">
+            <select style="width:auto; padding:4px 7px; font-size:0.74rem; min-height:28px;" onchange="masterAssignAndApprove('${o.id}', this.value)">${opts}</select>
+            <button class="btn btn-amber btn-sm" onclick="toggleSpotEditor('${o.id}')">✏️ ચાર્જ</button>
+            ${o.assignedRiderPhone ? `<a class="chip-a a-wa" target="_blank" href="https://wa.me/91${o.assignedRiderPhone}?text=${encodeURIComponent(waDispatch)}">📲 રાઈડર</a>` : ""}
+            ${o.status !== "Delivered" ? `<button class="btn btn-teal btn-sm" onclick="updateOrderRecord('${o.id}', { status: 'Delivered' })">✅ Done</button>` : ""}
+            ${o.status !== "Cancelled" && o.status !== "Delivered" ? `<button class="btn btn-red btn-sm" onclick="updateOrderRecord('${o.id}', { status: 'Cancelled' })">❌ રદ</button>` : ""}
+          </div>
+        </div>
+      `;
+    }).join("") : `<p class="muted">કોઈ ઓર્ડર નથી.</p>`;
+  };
+
+  window.refreshFareView();
+</script>
+</body>
+</html>
