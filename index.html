@@ -27,39 +27,25 @@
     * { box-sizing: border-box; font-family: "Inter", system-ui, -apple-system, "Noto Sans Gujarati", sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 56px; font-size: 13px; }
 
-    /* Compact Professional Header */
     .header {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0d9488 100%);
-      color: #fff;
-      padding: 9px 11px 8px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      color: #fff; padding: 9px 11px 8px; position: sticky; top: 0; z-index: 50;
       box-shadow: 0 3px 12px rgba(15, 23, 42, 0.2);
     }
     .header-inner { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 4px; }
     .brand-h1 {
-      margin: 0;
-      font-size: clamp(0.84rem, 3.5vw, 1.32rem);
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #ffffff;
+      margin: 0; font-size: clamp(0.84rem, 3.5vw, 1.32rem); font-weight: 900;
+      letter-spacing: 0.4px; text-transform: uppercase; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis; color: #ffffff;
     }
     .brand-gu { font-size: 0.78rem; font-weight: 700; color: #99f6e4; line-height: 1.2; }
     .header-meta {
       display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 4px; padding-top: 4px;
-      border-top: 1px solid rgba(255,255,255,0.15);
+      flex-wrap: wrap; gap: 4px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.15);
     }
     .datetime-pill {
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 2px 8px; border-radius: 999px;
-      font-size: 0.68rem; font-weight: 800; color: #f8fafc; white-space: nowrap;
+      background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; color: #f8fafc; white-space: nowrap;
     }
     .hub-pill {
       background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
@@ -68,26 +54,30 @@
 
     .container { max-width: 960px; margin: 8px auto; padding: 0 8px; }
 
-    /* Toast */
     .toast {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
       background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 10px;
       font-size: 0.8rem; font-weight: 700; z-index: 999; max-width: 92vw; text-align: center;
     }
 
-    /* Compact Tabs */
+    .new-order-banner {
+      background: #065f46; color: #fff; padding: 9px 12px; border-radius: 10px;
+      margin-bottom: 8px; font-weight: 800; display: flex; justify-content: space-between;
+      align-items: center; gap: 8px; font-size: 0.82rem;
+    }
+
     .tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 8px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; margin-bottom: 8px;
       background: #dbe4ee; padding: 3px; border-radius: 10px;
     }
+    .tabs.cols-3 { grid-template-columns: repeat(3, 1fr); }
     .tab-btn {
       background: transparent; border: none; color: var(--slate);
-      padding: 7px 2px; border-radius: 8px; font-weight: 800; font-size: 0.74rem;
+      padding: 7px 4px; border-radius: 8px; font-weight: 800; font-size: 0.76rem;
       cursor: pointer; text-align: center;
     }
     .tab-btn.active { background: #ffffff; color: var(--primary); box-shadow: 0 1px 4px rgba(15,23,42,0.12); }
 
-    /* Compact Card */
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
       padding: 10px; margin-bottom: 8px; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
@@ -98,14 +88,10 @@
       font-size: 0.92rem; font-weight: 800; color: var(--navy);
     }
 
-    /* Keep 2-col grid even on smaller screens where possible */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-    @media (max-width: 460px) {
-      .grid-3 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 460px) { .grid-3 { grid-template-columns: 1fr; } }
 
-    /* Compact Fields & Inputs */
     .field { margin-bottom: 7px; }
     label {
       display: block; font-size: 0.72rem; font-weight: 700;
@@ -116,9 +102,7 @@
       border-radius: 8px; font-size: 0.82rem; background: #f8fafc; color: var(--text);
       min-height: 33px;
     }
-    input:focus, select:focus {
-      outline: none; border-color: var(--primary); background: #ffffff;
-    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); background: #ffffff; }
 
     .mic-row { display: flex; gap: 4px; align-items: stretch; }
     .mic-btn {
@@ -127,22 +111,18 @@
       white-space: nowrap; font-size: 0.74rem;
     }
 
-    /* Extra Charge Box */
     .custom-charge-box {
       background: var(--accent-soft); border: 1px solid #5eead4; border-radius: 9px;
       padding: 8px; margin-bottom: 7px;
     }
 
-    /* Compact Fare Banner */
     .fare-banner {
       background: linear-gradient(135deg, #f8fafc, #eff6ff);
       border: 1px solid #bfdbfe; border-radius: 10px; padding: 8px 11px;
-      display: flex; justify-content: space-between; align-items: center;
-      margin: 8px 0;
+      display: flex; justify-content: space-between; align-items: center; margin: 8px 0;
     }
     .fare-amt { font-size: 1.22rem; font-weight: 900; color: var(--primary); }
 
-    /* Compact QR Box */
     .qr-card {
       background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px;
       padding: 8px; text-align: center; margin: 7px 0; font-size: 0.78rem;
@@ -152,7 +132,6 @@
       border: 1.5px solid var(--navy); margin: 5px auto; display: block; object-fit: contain;
     }
 
-    /* Compact Buttons */
     .btn {
       width: 100%; padding: 9px 10px; border: none; border-radius: 9px;
       font-size: 0.84rem; font-weight: 800; color: #fff; cursor: pointer;
@@ -167,7 +146,6 @@
     .btn-red { background: var(--danger); }
     .btn-sm { width: auto; padding: 5px 8px; font-size: 0.72rem; border-radius: 7px; }
 
-    /* Stats */
     .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
     @media (max-width: 520px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
     .stat-box {
@@ -177,7 +155,6 @@
     .stat-val { font-size: 1.05rem; font-weight: 900; color: var(--primary); }
     .stat-lbl { font-size: 0.68rem; color: var(--muted); font-weight: 700; }
 
-    /* List Cards */
     .box-item {
       border: 1px solid #e2e8f0; border-left: 3px solid var(--primary);
       border-radius: 10px; padding: 9px; margin-bottom: 7px; background: #fff; font-size: 0.8rem;
@@ -211,7 +188,7 @@
     }
 
     @media print {
-      .header, .tabs, .no-print, .toast { display: none !important; }
+      .header, .tabs, .no-print, .toast, .new-order-banner { display: none !important; }
       body { background: #fff; padding: 0; }
       .card { border: none; box-shadow: none; padding: 0; }
       .box-item { border: 1px solid #999; break-inside: avoid; }
@@ -237,11 +214,17 @@
 <div id="toastBox" class="toast hidden"></div>
 
 <div class="container">
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchView('order', this)">🛒 ઓર્ડર</button>
-    <button class="tab-btn" onclick="switchView('track', this)">📍 ટ્રેક</button>
-    <button class="tab-btn" onclick="switchView('rider', this)">🛵 રાઈડર</button>
-    <button class="tab-btn" onclick="switchView('admin', this)">🔐 માસ્ટર</button>
+  <div id="newOrderBanner" class="new-order-banner hidden">
+    <span id="newOrderBannerText">🔔 નવો ઓર્ડર આવ્યો છે!</span>
+    <button type="button" class="btn btn-amber btn-sm" onclick="dismissNewOrderAlert()">ઓકે</button>
+  </div>
+
+  <!-- Customer gets ONLY Order & Track by default; Rider/Master unlock via ?role=rider or ?role=master -->
+  <div class="tabs" id="mainTabs">
+    <button class="tab-btn active" id="tab-order" onclick="switchView('order', this)">🛒 ઓર્ડર</button>
+    <button class="tab-btn" id="tab-track" onclick="switchView('track', this)">📍 ટ્રેક</button>
+    <button class="tab-btn hidden" id="tab-rider" onclick="switchView('rider', this)">🛵 રાઈડર</button>
+    <button class="tab-btn hidden" id="tab-admin" onclick="switchView('admin', this)">🔐 માસ્ટર</button>
   </div>
 
   <!-- 1. CUSTOMER ORDER SCREEN -->
@@ -295,7 +278,6 @@
         </div>
       </div>
 
-      <!-- Optional Location Links -->
       <div class="grid-2">
         <div class="field">
           <label>Pickup લોકેશન લિંક (વૈકલ્પિક)</label>
@@ -314,7 +296,6 @@
         </div>
       </div>
 
-      <!-- Fixed ₹25 local + Extra Charge for farther/highway -->
       <div class="grid-2">
         <div class="field">
           <label>ડિલિવરી ચાર્જ</label>
@@ -344,7 +325,6 @@
         <div id="chargeNoticePreview" class="muted" style="color:var(--primary); font-weight:700;"></div>
       </div>
 
-      <!-- Compact QR Box -->
       <div class="qr-card">
         <strong>📱 Google Pay / UPI QR ઓનલાઈન પેમેન્ટ</strong>
         <div class="muted" id="payUpiInfo">UPI ID: માસ્ટર પેનલમાંથી સેટ કરેલ</div>
@@ -400,7 +380,7 @@
     <div id="masterLockBox">
       <div class="sec-title"><span>🔐 માસ્ટર કી લોગીન</span></div>
       <div class="field">
-        <label>માસ્ટર PIN (ડિફોલ્ટ: 7878)</label>
+        <label>માસ્ટર PIN દાખલ કરો</label>
         <input type="password" id="masterPinInput" placeholder="PIN દાખલ કરો" />
       </div>
       <button type="button" class="btn btn-primary" onclick="unlockMasterPanel()">માસ્ટર પેનલ ખોલો</button>
@@ -579,6 +559,51 @@
   let generatedOtp = "";
   let isOtpVerified = false;
   let toastTimer = null;
+  let knownOrderIds = new Set();
+  let initialSnapshotLoaded = false;
+
+  // Hide Master & Rider tabs by default on public customer link; show only if ?role=master or ?role=rider
+  const roleParam = new URLSearchParams(window.location.search).get("role");
+  const tabsEl = document.getElementById("mainTabs");
+  if (roleParam === "master") {
+    document.getElementById("tab-admin").classList.remove("hidden");
+    tabsEl.classList.add("cols-3");
+    switchView("admin", document.getElementById("tab-admin"));
+  } else if (roleParam === "rider") {
+    document.getElementById("tab-rider").classList.remove("hidden");
+    tabsEl.classList.add("cols-3");
+    switchView("rider", document.getElementById("tab-rider"));
+  }
+
+  function playAlertTone() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 880;
+      gain.gain.value = 0.15;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      setTimeout(() => { osc.stop(); ctx.close(); }, 350);
+    } catch {}
+  }
+
+  function notifyNewOrderInApp(ord) {
+    if (roleParam !== "master") return;
+    const banner = document.getElementById("newOrderBanner");
+    document.getElementById("newOrderBannerText").textContent =
+      `🔔 નવો ઓર્ડર: ${ord.orderCode} (${ord.custName}) • ₹${ord.charge}`;
+    banner.classList.remove("hidden");
+    playAlertTone();
+  }
+
+  window.dismissNewOrderAlert = () => {
+    document.getElementById("newOrderBanner").classList.add("hidden");
+  };
 
   function showToast(msg) {
     const box = document.getElementById("toastBox");
@@ -638,7 +663,15 @@
 
   function bindRealtime() {
     onSnapshot(query(collection(db, "gld_orders"), orderBy("createdMs", "desc")), (snap) => {
-      orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const incoming = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (initialSnapshotLoaded) {
+        incoming.forEach(o => {
+          if (!knownOrderIds.has(o.id)) notifyNewOrderInApp(o);
+        });
+      }
+      knownOrderIds = new Set(incoming.map(o => o.id));
+      initialSnapshotLoaded = true;
+      orders = incoming;
       renderMasterAll();
       renderTrackOrders();
       if (document.getElementById("rLoginPhone").value) loginRiderPanel();
@@ -686,7 +719,7 @@
 
   window.switchView = (viewName, btn) => {
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
+    if (btn) btn.classList.add("active");
     ["order", "track", "rider", "admin"].forEach(v => {
       document.getElementById("view-" + v).classList.toggle("hidden", v !== viewName);
     });
@@ -832,6 +865,7 @@
         ord.id = "ord_" + Date.now();
         orders.unshift(ord);
         saveLocalAll();
+        notifyNewOrderInApp(ord);
       }
 
       localStorage.setItem("gld_last_phone", ord.custPhone);
